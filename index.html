@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Alfisha 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: clamp(14px, 2vw, 20px);
+            color: rgba(255, 255, 255, 0.8);
+            animation: float 6s infinite linear;
+            opacity: 0.7;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Birthday Cake GIF */
+        .cake {
+            width: clamp(100px, 20vw, 150px);
+            height: auto;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-in-out 0.2s both;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 800px;
+            padding: 20px;
+            z-index: 1;
+            animation: fadeIn 2s ease-in-out 0.5s both;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2em, 8vw, 3.5em);
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtext {
+            font-size: clamp(1em, 3vw, 1.2em);
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.5;
+            animation: fadeIn 2s ease-in-out 1s both;
+        }
+
+        .question {
+            font-size: clamp(1.5em, 5vw, 2em);
+            margin: 40px 0;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            animation: fadeIn 2s ease-in-out 1.5s both;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 3vw, 20px);
+            margin: 40px 0;
+            animation: fadeIn 2s ease-in-out 2s both;
+            position: relative;
+        }
+
+        button {
+            padding: clamp(10px, 3vw, 15px) clamp(20px, 5vw, 30px);
+            font-size: clamp(1em, 3vw, 1.5em);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+            min-width: clamp(100px, 20vw, 150px);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #bdc3c7, #95a5a6);
+            color: white;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Bouncy transition for playful movement */
+        }
+
+        /* Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: clamp(20px, 5vw, 40px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            font-size: clamp(16px, 4vw, 22px);
+            z-index: 10;
+            animation: popupAnim 0.5s ease-out forwards; /* Original fast speed for popup */
+            max-width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes popupAnim {
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5em, 6vw, 2.5em);
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        /* Celebration Effects */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .confetti {
+            position: absolute;
+            width: clamp(6px, 1vw, 10px);
+            height: clamp(6px, 1vw, 10px);
+            background: #ff6b6b;
+            border-radius: 50%;
+            animation: confettiFloatUp 3s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes confettiFloatUp {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+            100% {
+                transform: translateY(-100vh) scale(1) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .glowing-heart {
+            position: absolute;
+            font-size: clamp(20px, 4vw, 30px);
+            color: #ff6b6b;
+            animation: glowFloatUp 2.5s ease-out forwards;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.8);
+        }
+
+        @keyframes glowFloatUp {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1.2) rotate(90deg);
+            }
+            100% {
+                transform: translateY(-100vh) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .crystal {
+            position: absolute;
+            font-size: clamp(20px, 4vw, 30px);
+            color: #ffd700; /* Golden crystal glow */
+            animation: crystalFloatUp 2.8s ease-out forwards;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes crystalFloatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            25% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+            100% {
+                transform: translateY(-120vh) scale(1.1) rotate(540deg);
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(0.9em, 2.5vw, 1em);
+            color: rgba(255,255,255,0.8);
+            z-index: 1;
+            animation: fadeIn 2s ease-in-out 2.5s both;
+        }
+
+        /* Audio */
+        audio {
+            display: none;
+        }
+
+        /* Responsive Media Queries for Fine-Tuning */
+        @media (max-width: 768px) {
+            .buttons { flex-direction: column; gap: clamp(8px, 2vw, 10px); }
+            .subtext { margin-bottom: 30px; }
+            .question { margin: 30px 0; }
+            .cake { margin-bottom: 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .content { padding: 15px; }
+            .popup { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio autoplay loop>
+        <source src="" type="audio/wav"> <!-- Placeholder: Replace with a soft romantic tune URL (e.g., free piano melody from Pixabay or Freesound.org) -->
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Celebration Effects -->
+    <div class="celebration" id="celebration"></div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <img src="https://i.postimg.cc/kMxRLfKc/source.gif" alt="Birthday Cake" class="cake">
+        <h1>Happy Birthday My Love ❤️ Alfisha</h1>
+        <p class="subtext">You are the most beautiful part of my life. I have something special to ask you…</p>
+        <div class="question">Will you always be mine, Alfisha? 💞</div>
+        <div class="buttons">
+            <button class="yes-btn" onclick="showPopup()">Yes ❤️</button>
+            <button class="no-btn" id="noBtn">No 💔</button>
+        </div>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup" id="popup">
+        <h2>I knew it! You’ll always be mine forever 💕 Happy Birthday, my Princess 🎂💖</h2>
+    </div>
+
+    <!-- Footer -->
+    <footer>With endless love — Mizan 💘</footer>
+
+    <script>
+        // Generate Floating Hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // No Button Playful Escape (Random Directions on Mouse Down / Touch Start)
+        const noBtn = document.getElementById('noBtn');
+        const buttonsContainer = document.querySelector('.buttons');
+
+        function escapeNoButton(e) {
+            e.preventDefault(); // Prevent actual click/tap
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
+
+            // Generate random position within viewport bounds (avoid edges, keep in content area)
+            const maxX = viewportWidth - buttonWidth - 20;
+            const maxY = Math.min(viewportHeight * 0.7, window.innerHeight - buttonHeight - 100); // Limit to avoid footer/obstructions
+            const randomX = Math.random() * (maxX - 20) + 10;
+            const randomY = Math.random() * (maxY - 100) + 50; // Start from upper content area
+
+            // Move to random position with bouncy animation
+            noBtn.style.position = 'fixed';
+            noBtn.style.zIndex = '3';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transform = 'translate(0, 0) scale(1.1)'; // Slight bounce
+            noBtn.style.transition = 'all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+
+            // Reset scale after animation
+            setTimeout(() => {
+                noBtn.style.transform = 'translate(0, 0) scale(1)';
+            }, 500);
+        }
+
+        // Event Listeners for Desktop and Mobile
+        noBtn.addEventListener('mousedown', escapeNoButton);
+        noBtn.addEventListener('touchstart', escapeNoButton, { passive: false });
+
+        // On mouseup/touchend, ensure it doesn't trigger other events
+        noBtn.addEventListener('mouseup', () => {});
+        noBtn.addEventListener('touchend', () => {});
+
+        // Show Popup on Yes
+        function showPopup() {
+            const popup = document.getElementById('popup');
+            popup.style.display = 'block';
+            createConfetti();
+            createFloatingElements(); // Includes glowing hearts and crystals
+            // Hide buttons after success
+            document.querySelector('.buttons').style.display = 'none';
+        }
+
+        // Confetti Animation (Floating Upwards Slowly)
+        function createConfetti() {
+            const celebration = document.getElementById('celebration');
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                celebration.appendChild(confetti);
+
+                // Remove after animation
+                setTimeout(() => confetti.remove(), 3500);
+            }
+        }
+
+        // Floating Elements: Glowing Hearts and Crystals (Upwards, Slow and Smooth)
+        function createFloatingElements() {
+            const celebration = document.getElementById('celebration');
+            const elements = ['💕', '💎']; // Hearts and Crystals
+            for (let i = 0; i < 40; i++) { // 20 hearts + 20 crystals
+                const element = document.createElement('div');
+                const isHeart = i % 2 === 0;
+                element.className = isHeart ? 'glowing-heart' : 'crystal';
+                element.innerHTML = elements[i % 2];
+                element.style.left = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 0.5 + 's';
+                celebration.appendChild(element);
+
+                setTimeout(() => element.remove(), 3000);
+            }
+        }
+
+        // Initialize
+        createFloatingHearts();
+
+        // Smooth Transitions
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+
+        // Handle Resize for Mobile (Reset No Button Position if Not Escaped)
+        window.addEventListener('resize', () => {
+            if (noBtn.style.position !== 'fixed') {
+                noBtn.style.position = 'relative';
+                noBtn.style.left = 'auto';
+                noBtn.style.top = 'auto';
+                noBtn.style.zIndex = '2';
+            }
+        });
+    </script>
+</body>
+</html>
